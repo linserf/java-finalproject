@@ -1,5 +1,0 @@
-第 1 次：Success=25 BookFail=0 CancelFail=0 Cancel=5 Available=0 ValidOrders=20 A+B=20 异常=no
-第 2 次：Success=25 BookFail=0 CancelFail=0 Cancel=5 Available=0 ValidOrders=20 A+B=20 异常=no
-第 3 次：Success=25 BookFail=0 CancelFail=0 Cancel=5 Available=0 ValidOrders=20 A+B=20 异常=no
-第 4 次：Success=25 BookFail=0 CancelFail=0 Cancel=5 Available=0 ValidOrders=20 A+B=20 异常=no
-第 5 次：Success=25 BookFail=0 CancelFail=0 Cancel=5 Available=0 ValidOrders=20 A+B=20 异常=no
