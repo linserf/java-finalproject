@@ -1,0 +1,21 @@
+===== P2 协议级测试：重启后阶段（T06） =====
+[PASS] P2-T06 重启后 Alice 仍可登录  (logok|Alice)
+[PASS] P2-T06 重启后仍能查到消息 T03-private-from-Alice  (内容=[T03-private-from-Alice, T04-A-to-C, T04-B-to-A, T04-C-to-A, T05-after-Charlie-left])
+[PASS] P2-T06 重启后仍能查到消息 T04-C-to-A  (内容=[T03-private-from-Alice, T04-A-to-C, T04-B-to-A, T04-C-to-A, T05-after-Charlie-left])
+[PASS] P2-T06 重启后仍能查到消息 T04-A-to-C  (内容=[T03-private-from-Alice, T04-A-to-C, T04-B-to-A, T04-C-to-A, T05-after-Charlie-left])
+[PASS] P2-T06 重启后仍能查到消息 T04-B-to-A  (内容=[T03-private-from-Alice, T04-A-to-C, T04-B-to-A, T04-C-to-A, T05-after-Charlie-left])
+[PASS] P2-T06 重启后仍能查到消息 T05-after-Charlie-left  (内容=[T03-private-from-Alice, T04-A-to-C, T04-B-to-A, T04-C-to-A, T05-after-Charlie-left])
+[PASS] P2-T06 重启后 Alice 的历史仍不含 Bob→Charlie （共 5 条）  (内容=[T03-private-from-Alice, T04-A-to-C, T04-B-to-A, T04-C-to-A, T05-after-Charlie-left])
+
+[Alice] 本次连接收到的全部报文：
+  logok|Alice
+  users|Alice:Apple
+  groups|
+  historyresult|Alice|Bob|T03-private-from-Alice|1796902324852
+  historyresult|Charlie|Alice|T04-C-to-A|1796902326056
+  historyresult|Bob|Alice|T04-B-to-A|1796902326056
+  historyresult|Alice|Charlie|T04-A-to-C|1796902326056
+  historyresult|Bob|Alice|T05-after-Charlie-left|1796902326072
+  historyend
+
+断言合计：通过 7 项，未通过 0 项

@@ -1,0 +1,18 @@
+User Alice logged in successfully.
+User Alice logged out.
+Current online users: 
+User Alice logged in successfully.
+User Bob logged in successfully.
+User Charlie logged in successfully.
+User Charlie logged out.
+Current online users: Bob, Alice
+User Charlie logged in successfully.
+User Charlie logged out.
+Current online users: Bob, Alice
+User Charlie logged in successfully.
+User Charlie logged out.
+Current online users: 
+User Alice logged out.
+Current online users: 
+User Bob logged out.
+Current online users: 

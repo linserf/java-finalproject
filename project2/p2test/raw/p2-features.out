@@ -1,0 +1,29 @@
+===== P2 扩展功能协议级测试：EXT-01 昵称 / EXT-02 群聊 / EXT-03 离线消息 =====
+
+--- EXT-01 昵称（JDBC user 表） ---
+[PASS] EXT-01 修改昵称成功，返回 nickok  (nickok|AliceNew)
+[PASS] EXT-01 昵称变更广播给其他客户端（Alice:AliceNew）  (users={Bob=Bread, Alice=AliceNew, Charlie=Chocolate})
+[PASS] EXT-01 空昵称被拒绝  (nickfail|昵称不能为空)
+[PASS] EXT-01 超过 16 个字符的昵称被拒绝  (nickfail|昵称包含非法字符或长度超过16个字符)
+[PASS] EXT-01 昵称可改回  (nickok|Apple)
+
+--- EXT-02 群聊（chatgroup / groupmember 表） ---
+[PASS] EXT-02 建群成功，返回 groupok|id|群名  (groupok|1|TestGroup)
+[PASS] EXT-02 群成员收到群列表，含新群  (groups|1:TestGroup)
+[PASS] EXT-02 Charlie 也收到群列表  (groups|1:TestGroup)
+[PASS] EXT-02 群消息送达群成员 Alice  (gmsg|1|Bob|EXT02-B-to-group)
+[PASS] EXT-02 群消息送达群成员 Charlie  (gmsg|1|Bob|EXT02-B-to-group)
+[PASS] EXT-02 发送者本人不会收到自己发的群消息  (（超时未收到）)
+[PASS] EXT-02 向不存在的群发消息返回 gchatfail  (gchatfail|您不是群成员或群不存在)
+
+--- EXT-03 离线消息（message.delivered / user.lastlogintime） ---
+[PASS] EXT-03 给离线用户发私聊，服务器返回 chatoffline 并落库  (chatoffline|Charlie)
+[PASS] EXT-03 群里其他在线成员仍能收到群消息  (gmsg|1|Alice|EXT03-offline-group)
+[PASS] EXT-03 重新登录后收到离线私聊（offmsg）  (offmsg|Alice|EXT03-offline-private|1796902328684)
+[PASS] EXT-03 重新登录后收到离线群消息（goff）  (goff|1|Alice|EXT03-offline-group|1796902328688)
+[PASS] EXT-03 离线私聊只投递一次，再次登录不重复收到  (（超时未收到）)
+
+--- 群消息进入历史记录 ---
+[PASS] EXT-02/EXT-03 历史记录包含群消息  (条数=8，内容=[EXT02-B-to-group, EXT03-offline-group, EXT03-offline-private, T03-private-from-Alice, T04-A-to-C, T04-B-to-A, T04-C-to-A, T05-after-Charlie-left])
+
+断言合计：通过 18 项，未通过 0 项

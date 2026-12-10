@@ -1,0 +1,33 @@
+User Alice logged in successfully.
+User Bob logged in successfully.
+User Charlie logged in successfully.
+Alice Sent message to Bob: T03-private-from-Alice
+Bob Sent message to Charlie: T04-B-to-C
+Charlie Sent message to Alice: T04-C-to-A
+Bob Sent message to Alice: T04-B-to-A
+User Charlie logged out.
+Current online users: Bob, Alice
+Bob Sent message to Alice: T05-after-Charlie-left
+Alice Sent message to Charlie: T04-A-to-C
+User Alice logged out.
+Current online users: 
+User Bob logged out.
+Current online users: 
+User Alice logged in successfully.
+User Alice logged out.
+Current online users: 
+User Alice logged in successfully.
+User Bob logged in successfully.
+User Charlie logged in successfully.
+User Charlie logged out.
+Current online users: Bob, Alice
+User Charlie logged in successfully.
+User Charlie logged out.
+Current online users: Bob, Alice
+User Charlie logged in successfully.
+User Charlie logged out.
+Current online users: 
+User Alice logged out.
+Current online users: 
+User Bob logged out.
+Current online users: 

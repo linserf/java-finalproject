@@ -1,0 +1,43 @@
+===== P1-T06 同步 / 无同步受控对照实验 =====
+负载：座位 100，只订票乘客 400，订票后退票乘客 20，启动间隔 0ms，每版本 10 轮，单轮超时 8000ms
+两版本除 synchronized 修饰符外逐行相同；每次操作后均调用 check() 校验不变量。
+
+--- 对照组：Flight（提交版本，synchronized） ---
+第 01 轮：成功=120 失败=300 退票=20 余票=0 订单=100 不变量=通过 耗时=32ms
+第 02 轮：成功=120 失败=300 退票=20 余票=0 订单=100 不变量=通过 耗时=27ms
+第 03 轮：成功=120 失败=300 退票=20 余票=0 订单=100 不变量=通过 耗时=20ms
+第 04 轮：成功=120 失败=300 退票=20 余票=0 订单=100 不变量=通过 耗时=24ms
+第 05 轮：成功=120 失败=300 退票=20 余票=0 订单=100 不变量=通过 耗时=20ms
+第 06 轮：成功=120 失败=300 退票=20 余票=0 订单=100 不变量=通过 耗时=18ms
+第 07 轮：成功=120 失败=300 退票=20 余票=0 订单=100 不变量=通过 耗时=20ms
+第 08 轮：成功=120 失败=300 退票=20 余票=0 订单=100 不变量=通过 耗时=19ms
+第 09 轮：成功=120 失败=300 退票=20 余票=0 订单=100 不变量=通过 耗时=19ms
+第 10 轮：成功=120 失败=300 退票=20 余票=0 订单=100 不变量=通过 耗时=19ms
+
+--- 对照组：NoSyncFlight（已移除 synchronized，仅对照） ---
+第 01 轮：成功=120 失败=300 退票=20 余票=0 订单=100 不变量=通过 耗时=20ms
+第 02 轮：成功=120 失败=300 退票=20 余票=0 订单=100 不变量=通过 耗时=20ms
+第 3 轮 A=0, B=96, A+B=96，校验 IllegalStateException: Invalid available seats count
+第 4 轮 A=0, B=101, A+B=101，校验 IllegalStateException: Invalid available seats count
+第 5 轮 A=0, B=101, A+B=101，校验 IllegalStateException: Invalid available seats count
+第 6 轮 A=0, B=100, A+B=100，校验 IllegalStateException: Invalid validOrdersSet.size()
+第 07 轮：成功=120 失败=300 退票=20 余票=0 订单=100 不变量=通过 耗时=20ms
+第 08 轮：成功=120 失败=300 退票=20 余票=0 订单=100 不变量=通过 耗时=19ms
+第 9 轮 A=0, B=100, A+B=100，校验 IllegalStateException: Invalid validOrdersSet.size()
+第 10 轮 A=0, B=103, A+B=103，校验 IllegalStateException: Invalid available seats count
+
+
+===== 对照结果 =====
+实现                                               轮数    不变量违反     超时    check失败        运行时异常 订票成功次数分布
+Flight（提交版本，synchronized）                        10        0      0          0            0 {120=10}
+NoSyncFlight（已移除 synchronized，仅对照）               10        6      0       2330           17 {116=1, 118=2, 120=4, 121=2, 123=1}
+
+同步版本不变量违反的轮次：无
+无同步版本不变量违反的轮次：[第 3 轮 A=0, B=96, A+B=96，校验 IllegalStateException: Invalid available seats count, 第 4 轮 A=0, B=101, A+B=101，校验 IllegalStateException: Invalid available seats count, 第 5 轮 A=0, B=101, A+B=101，校验 IllegalStateException: Invalid available seats count, 第 6 轮 A=0, B=100, A+B=100，校验 IllegalStateException: Invalid validOrdersSet.size(), 第 9 轮 A=0, B=100, A+B=100，校验 IllegalStateException: Invalid validOrdersSet.size(), 第 10 轮 A=0, B=103, A+B=103，校验 IllegalStateException: Invalid available seats count]
+无同步版本异常明细：{ConcurrentModificationException=13, NullPointerException=4}
+
+说明：
+1. NoSyncFlight 仅用于本轮对照实验，不代表最终实现；提交版本是 Flight。
+2. 未观察到竞态不等于不存在竞态；本实验复现失败的部分同样按实际结果记录。
+3. 同步版本多轮通过不构成对所有线程调度下正确性的证明，仍需结合锁对象、临界区与状态不变量分析。
+4. 线程调度与运行环境会影响竞态出现概率，因此每轮的具体数值可能不同。

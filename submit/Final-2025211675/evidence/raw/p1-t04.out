@@ -1,0 +1,45 @@
+===== P1-T04 非法退票 / 重复退票专项测试 =====
+被测实现：Flight（提交版本，全部方法 synchronized）
+测量量：A = 剩余座位数，B = 当前有效订单数，C = 总座位数
+
+--- 场景 A：20 座位，未售罄 ---
+    初始状态：A=20, B=0, A+B=20
+[PASS] book("A") 返回 true  (实际 true)
+    订票后：A=19, B=1, A+B=20
+[PASS] cancel("A") 首次退票返回 true  (实际 true)
+    首次退票后：A=20, B=0, A+B=20
+[PASS] cancel("A") 重复退票返回 false  (实际 false)
+[PASS] 重复退票后状态不变  (预期 A=20, B=0；实际 A=20, B=0)
+[PASS] cancel("Z") 未订票退票返回 false  (实际 false)
+[PASS] 未订票退票后状态不变  (预期 A=20, B=0；实际 A=20, B=0)
+[PASS] book(null) 返回 false  (实际 false)
+[PASS] 非法参数后状态不变  (预期 A=20, B=0；实际 A=20, B=0)
+[PASS] 场景 A 结束时 check() 通过  (未抛出 IllegalStateException)
+累计计数（预期 Success=1, BookFail=1, CancelFail=2, Cancel=1）：
+Success count: 1
+BookFail count: 1
+CancelFail count: 2
+Cancel count: 1
+
+--- 场景 B：20 座位，先售罄，再尝试非法退票 ---
+[PASS] 20 名乘客订票全部成功  (实际成功 20 次)
+[PASS] 售罄后  (预期 A=0, B=20；实际 A=0, B=20)
+[PASS] 售罄后 book("P20") 返回 false  (实际 false)
+[PASS] 余票不足时状态不变  (预期 A=0, B=20；实际 A=0, B=20)
+[PASS] 售罄后 cancel("Z") 未订票退票返回 false  (实际 false)
+[PASS] 售罄时非法退票不增加余票  (预期 A=0, B=20；实际 A=0, B=20)
+[PASS] cancel("P0") 合法退票返回 true  (实际 true)
+[PASS] 合法退票后座位被释放  (预期 A=1, B=19；实际 A=1, B=19)
+[PASS] cancel("P0") 再次退票返回 false  (实际 false)
+[PASS] 重复退票不再增加余票  (预期 A=1, B=19；实际 A=1, B=19)
+[PASS] 合法退票释放的座位可被后续订票使用  (实际 true)
+[PASS] 再订票后重新售罄  (预期 A=0, B=20；实际 A=0, B=20)
+[PASS] 场景 B 结束时 check() 通过  (未抛出 IllegalStateException)
+累计计数（预期 Success=21, BookFail=1, CancelFail=2, Cancel=1）：
+Success count: 21
+BookFail count: 1
+CancelFail count: 2
+Cancel count: 1
+
+断言合计：通过 22 项，未通过 0 项
+结论：非法/重复退票未改变共享状态

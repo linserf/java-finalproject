@@ -1,0 +1,19 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "P2 服务器（talk.server.Servers）",
+            "request": "launch",
+            "mainClass": "talk.server.Servers",
+            "cwd": "${workspaceFolder}"
+        },
+        {
+            "type": "java",
+            "name": "P2 客户端（talk.client.Client）",
+            "request": "launch",
+            "mainClass": "talk.client.Client",
+            "cwd": "${workspaceFolder}"
+        }
+    ]
+}

@@ -1,0 +1,12 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "P1 航空订票（airline.App）",
+            "request": "launch",
+            "mainClass": "airline.App",
+            "cwd": "${workspaceFolder}"
+        }
+    ]
+}

@@ -1,0 +1,21 @@
+User Alice logged in successfully.
+User Charlie logged in successfully.
+User Alice logged out.
+Current online users: Charlie
+User Charlie logged out.
+Current online users: 
+User Alice logged in successfully.
+User Bob logged in successfully.
+User Charlie logged in successfully.
+Bob Sent message to Alice: T03-GUI-Bob-to-Alice
+Bob Sent message to Alice: T08-second-message
+Charlie Sent message to Bob: EXT04-unread-test
+User Charlie logged out.
+Current online users: Bob, Alice
+User Charlie logged in successfully.
+User Alice logged out.
+Current online users: Bob, Charlie
+User Bob logged out.
+Current online users: 
+User Charlie logged out.
+Current online users: 
